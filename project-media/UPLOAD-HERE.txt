@@ -1,0 +1,1 @@
+Upload public engineering project photos here. Add the filename to the matching entry in projects.js.

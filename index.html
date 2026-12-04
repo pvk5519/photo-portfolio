@@ -3,23 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A photography portfolio by Pavlo K.">
-  <meta name="theme-color" content="#f5f2eb">
-  <title>Pavlo K. | Photography</title>
+  <meta name="description" content="Engineering projects and photography by Pavlo K.">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Pavlo K. | Engineering & Photography</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="settings.js"></script>
   <script defer src="gallery.js"></script>
+  <script defer src="projects.js"></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to photographs</a>
+  <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-header frame">
-    <a href="./" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">Photography</span></a>
-    <nav aria-label="Primary"><a href="#work">Photographs</a><a href="#about">About</a></nav>
+    <a href="./" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">In Plain Sight</span></a>
+    <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#work">Photographs</a><a href="#about">About</a></nav>
   </header>
   <main>
     <section class="intro frame" aria-labelledby="headline">
-      <div><p class="eyebrow">A photographic portfolio</p><h1 id="headline">In Plain <em>Sight</em></h1></div>
-      <p class="intro-copy" id="intro-copy">Places, details, and the moments in between.</p>
+      <div><p class="eyebrow tech-label"><span aria-hidden="true">+</span> In Plain Sight</p><h1 id="headline">Engineering<br><em>in practice.</em></h1></div>
+      <div class="intro-aside">
+        <p class="intro-copy" id="intro-copy">I build inspection systems, custom hardware, and tools that bring software and machinery together.</p>
+        <div class="hero-links"><a href="#projects">View projects</a><a href="#work">Browse photos</a></div>
+      </div>
+    </section>
+    <section class="frame projects" id="projects" aria-labelledby="projects-title">
+      <header class="section-head">
+        <div><p class="eyebrow tech-label">Engineering</p><h2 id="projects-title">Selected projects</h2></div>
+      </header>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>Enable JavaScript to view the project cards.</p></noscript>
     </section>
     <section class="cover-wrap frame" aria-label="Featured photograph">
       <button class="cover" id="cover" type="button" aria-label="Open featured photograph">
@@ -29,7 +40,7 @@
     </section>
     <section class="frame gallery" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <div><p class="eyebrow">Portfolio</p><h2 id="work-title">Selected photographs</h2></div>
+        <div><p class="eyebrow tech-label">Photography</p><h2 id="work-title">Selected photographs</h2></div>
         <p class="demo-label" id="demo-label" hidden>Sample imagery</p>
       </header>
       <div class="filters" id="filters" role="group" aria-label="Filter photographs"></div>
@@ -38,8 +49,8 @@
       <noscript><p>Turn on JavaScript to browse the photo gallery.</p></noscript>
     </section>
     <section class="about frame" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">Behind the lens</p>
-      <div><h2 id="about-title"><span data-name>Pavlo K.</span></h2><p id="about-copy">A collection of photographs, from landscapes to the details that are easy to miss.</p><a id="contact" hidden>Get in touch</a></div>
+      <p class="eyebrow tech-label">About</p>
+      <div><h2 id="about-title"><span data-name>Pavlo K.</span></h2><p id="about-copy">I’m an IT graduate and engineering assistant working across automation, electronics, and fabrication.</p><a id="contact" hidden>Get in touch</a></div>
     </section>
   </main>
   <footer class="frame footer"><span data-name>Pavlo K.</span><a href="#">Back to top</a></footer>

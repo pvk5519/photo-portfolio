@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const settings = window.PORTFOLIO || {};
 if (settings.name) {
   document.querySelectorAll("[data-name]").forEach(el => { el.textContent = settings.name; });
-  document.title = settings.name + " | Photography";
+  document.title = settings.name + " | Engineering & Photography";
 }
 if (settings.intro) $("intro-copy").textContent = settings.intro;
 if (settings.about) $("about-copy").textContent = settings.about;

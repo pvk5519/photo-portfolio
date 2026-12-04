@@ -25,3 +25,9 @@ Tips:
 - Only upload photos you intend to make public. Export web copies with GPS and other sensitive metadata removed, and get permission before sharing work or client photos.
 
 [Sample photo sources](ASSET-CREDITS.md)
+
+## Edit engineering projects
+
+Open `projects.js` in GitHub and click the pencil to edit. Each entry has a title, short description, category, and tool tags. Duplicate an entry to add one, and keep the surrounding quotes and commas.
+
+To add a project photo, upload it into `project-media/`. In the matching entry, set `image: "project-media/your-photo.jpg"` and set `imageAlt` to a short description of what the photo shows. Leave the image blank to keep the diagram. Project photos are separate from the photography gallery. Only publish images and project details you have permission to share.

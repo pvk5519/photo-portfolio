@@ -11,3 +11,31 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 @media(max-width:800px){.frame{width:calc(100% - 3rem)}.gallery{padding-block:4.5rem}.photo,.photo:nth-child(5n+1),.photo:nth-child(5n+2){grid-column:span 6}.photo img,.photo:nth-child(5n+1) img,.photo:nth-child(5n+2) img{aspect-ratio:4/3}}
 @media(max-width:540px){.frame{width:calc(100% - 2rem)}.site-header{height:4.4rem}.brand-label{display:none}.intro{display:block;padding-block:2.7rem 1.7rem}.intro-copy{margin:.9rem 0 0}.cover img{height:clamp(17rem,85vw,27rem)}.section-head{align-items:start;flex-direction:column;gap:.65rem}.grid{gap:1.25rem}.photo,.photo:nth-child(5n+1),.photo:nth-child(5n+2){grid-column:1/-1}.about{grid-template-columns:1fr;gap:.6rem;padding-block:3rem}.viewer-inner{grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;padding-inline:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Engineering portfolio: technical details without taking over the gallery. */
+:root{--paper:#f2f4ef;--ink:#1d2622;--muted:#4b5c54;--line:#ccd7cf;--accent:#245a4a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+.tech-label{font-family:var(--mono);font-size:.875rem;letter-spacing:.08em;color:var(--accent)}
+.intro{position:relative;isolation:isolate;align-items:center;min-height:23rem;padding-block:3.7rem}
+.intro:after{position:absolute;inset:1.5rem 0 1.5rem 48%;content:"";pointer-events:none;z-index:-1;background-size:28px 28px;background-image:linear-gradient(to right,#34665214 1px,transparent 1px),linear-gradient(to bottom,#34665214 1px,transparent 1px);mask-image:linear-gradient(to right,transparent,#000 55%)}
+.intro h1{font-size:clamp(3.4rem,7.3vw,7.65rem)}
+.intro .tech-label span{display:inline-grid;place-items:center;width:1.45em;height:1.45em;margin-right:.4em;border:1px solid var(--line)}
+.intro-aside{flex:0 1 24rem;min-width:0;margin-top:1.1rem}
+.intro-copy{max-width:21rem;color:var(--muted);margin:0}
+.hero-links{display:flex;gap:.7rem 1rem;flex-wrap:wrap;margin-top:1.35rem}
+.hero-links a{display:inline-flex;min-height:2.7rem;align-items:center;text-decoration:none;padding:.4rem .85rem;border:1px solid var(--accent);font-size:.9rem;font-weight:600}
+.hero-links a:first-child{background:var(--accent);color:#fff}.hero-links a:hover{text-decoration:underline}
+.projects{border-top:1px solid var(--line);padding-block:3.6rem 5.3rem;scroll-margin-top:1rem}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.65rem}
+.project-card{display:flex;flex-direction:column;min-width:0;background:#fafbf8;border:1px solid var(--line)}
+.project-diagram,.project-photo{width:100%;height:7.25rem;background:#e7eee8;object-fit:cover}
+.project-diagram{display:grid;place-items:center;background-size:16px 16px;background-image:linear-gradient(to right,#385f4d18 1px,transparent 1px),linear-gradient(to bottom,#385f4d18 1px,transparent 1px);color:var(--accent)}
+.project-diagram svg{width:3.9rem;height:3.9rem}
+.project-photo{height:13rem}
+.project-body{display:flex;flex-direction:column;flex:1;padding:1.3rem clamp(1rem,2.5vw,2rem) 1.5rem}
+.project-category{text-transform:uppercase;margin:0 0 .45rem}
+.project-body h3{font:400 clamp(1.5rem,2.5vw,2.1rem)/1.05 var(--serif);letter-spacing:-.035em;margin:0}
+.project-description{color:var(--muted);margin:.65rem 0 1.1rem}
+.project-tags{margin:auto 0 0;padding:0;display:flex;gap:.35rem;flex-wrap:wrap;list-style:none}
+.project-tags li{font-size:.875rem;padding:.23rem .45rem;border:1px solid var(--line);color:var(--accent);background:#edf3ed}
+@media(max-width:800px){.intro{gap:1rem;min-height:20rem}.intro-aside{flex-basis:17.5rem}.project-body{padding:.95rem 1rem 1.2rem}}
+@media(max-width:620px){.project-grid{grid-template-columns:minmax(0,1fr)}.intro{display:block;padding-block:2.45rem;min-height:0}.intro h1{font-size:clamp(2.95rem,11vw,4.6rem)}.intro-aside{margin-top:1rem}.projects{padding-block:2.4rem 3.6rem}.site-header{gap:.5rem}.site-header nav{gap:clamp(.45rem,2vw,.85rem)}.site-header nav a{font-size:.875rem}.wordmark{white-space:nowrap}.brand-label{display:none}}
