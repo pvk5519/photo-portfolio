@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+{%- assign accepted = '.jpg,.jpeg,.png,.webp,.avif,.gif' | split: ',' -%}
+{%- assign files = site.static_files | sort: 'path' -%}
+{%- assign written = false -%}
+{%- for photo in files -%}
+  {%- assign prefix = photo.path | slice: 0, 8 -%}
+  {%- assign ext = photo.extname | downcase -%}
+  {%- if prefix == '/photos/' and accepted contains ext -%}
+    {%- if written -%},{%- endif -%}
+    {%- assign key = photo.path | remove_first: '/' -%}
+    {%- assign caption = site.data.captions[key] -%}
+    {"src":{{ key | jsonify }},"title":{{ caption.title | jsonify }},"alt":{{ caption.alt | jsonify }}}
+    {%- assign written = true -%}
+  {%- endif -%}
+{%- endfor -%}
+]

@@ -1,0 +1,1 @@
+Upload your photos into this folder. This text file is ignored by the gallery.
