@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Engineering projects and photography by Pavlo K.">
+  <meta name="description" content="Engineering project portfolio by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
-  <title>Pavlo K. | Engineering & Photography</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Pavlo K. | Engineering Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="settings.js"></script>
-  <script defer src="gallery.js"></script>
-  <script defer src="projects.js"></script>
+  <script defer src="project-photos.js?v=2"></script>
+  <script defer src="gallery.js?v=2"></script>
+  <script defer src="projects.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-header frame">
     <a href="./" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">In Plain Sight</span></a>
-    <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#work">Photographs</a><a href="#about">About</a></nav>
+    <nav aria-label="Primary"><a href="#projects">Projects</a><a href="#work">Project photos</a><a href="#about">About</a></nav>
   </header>
   <main>
     <section class="intro frame" aria-labelledby="headline">
       <div><p class="eyebrow tech-label"><span aria-hidden="true">+</span> In Plain Sight</p><h1 id="headline">Engineering<br><em>in practice.</em></h1></div>
       <div class="intro-aside">
         <p class="intro-copy" id="intro-copy">I build inspection systems, custom hardware, and tools that bring software and machinery together.</p>
-        <div class="hero-links"><a href="#projects">View projects</a><a href="#work">Browse photos</a></div>
+        <div class="hero-links"><a href="#projects">View projects</a><a href="#work">Browse project photos</a></div>
       </div>
     </section>
     <section class="frame projects" id="projects" aria-labelledby="projects-title">
@@ -32,16 +33,15 @@
       <div class="project-grid" id="project-grid"></div>
       <noscript><p>Enable JavaScript to view the project cards.</p></noscript>
     </section>
-    <section class="cover-wrap frame" aria-label="Featured photograph">
+    <section class="cover-wrap frame" aria-label="Featured project photograph">
       <button class="cover" id="cover" type="button" aria-label="Open featured photograph">
-        <img id="cover-photo" src="assets/light.webp" alt="Sunlight falling across a mountain valley" width="1600" height="1062" fetchpriority="high">
-        <span class="cover-caption" id="cover-caption">Light across the valley</span>
+        <img id="cover-photo" src="assets/project-yards-bench-rig.webp" alt="Camera inspection rig with a conveyor and touchscreen" width="1800" height="1013" fetchpriority="high">
+        <span class="cover-caption" id="cover-caption">Camera inspection bench rig</span>
       </button>
     </section>
     <section class="frame gallery" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <div><p class="eyebrow tech-label">Photography</p><h2 id="work-title">Selected photographs</h2></div>
-        <p class="demo-label" id="demo-label" hidden>Sample imagery</p>
+        <div><p class="eyebrow tech-label">Build notes in photos</p><h2 id="work-title">Project galleries</h2></div>
       </header>
       <div class="filters" id="filters" role="group" aria-label="Filter photographs"></div>
       <p class="visually-hidden" id="gallery-status" role="status"></p>

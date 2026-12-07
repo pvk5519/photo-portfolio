@@ -1,35 +1,88 @@
 (() => {
   "use strict";
-  // Edit the cards below. For your own image, use "project-media/filename.jpg"
-  // and describe the photo in imageAlt. Leave both blank to show a diagram.
   const projects = [
     {
-      category: "Machine vision",
-      title: "Can inspection system",
-      description: "I helped build a camera system that inspects cans on a brewery conveyor. My work included the camera mount and motion controls, timing each photo so the can was centered, and integrating the on-device classifier.",
-      tags: ["Raspberry Pi", "Hailo-8", "Computer vision"],
-      icon: "inspection", image: "", imageAlt: ""
+      "category": "Machine vision",
+      "title": "Yards Brewing can inspection",
+      "description": "Our Penn State Abington team built a machine-vision prototype to inspect unlidded cans on a Yards Brewing conveyor. I worked on the camera mount, motion controls, and image capture timing, and helped integrate the on-device classifier.",
+      "tags": [
+        "Raspberry Pi 5",
+        "Hailo-8",
+        "Computer vision"
+      ],
+      "icon": "inspection",
+      "image": "assets/project-yards-bench-rig.webp",
+      "imageAlt": "Camera inspection bench rig with its touchscreen",
+      "collection": "Yards Brewing"
     },
     {
-      category: "Embedded hardware",
-      title: "Portable Linux cyberdeck",
-      description: "I built a portable Linux workstation around a Raspberry Pi 5, with a touch display, battery power, and LoRa communications. I designed the enclosure in Fusion 360 and fabricated parts with CNC machining and 3D printing.",
-      tags: ["Linux", "Fusion 360", "Rapid prototyping"],
-      icon: "computer", image: "", imageAlt: ""
+      "category": "Embedded hardware",
+      "title": "Portable Linux cyberdeck",
+      "description": "I built a battery-powered Linux computer around a Raspberry Pi 5 with a touchscreen and radio for off-grid messaging. I designed the enclosure in Fusion 360, fabricated parts with CNC machining and 3D printing, and demonstrated it at Penn State’s Impact Forum.",
+      "tags": [
+        "Linux",
+        "Fusion 360",
+        "Rapid prototyping"
+      ],
+      "icon": "computer",
+      "image": "assets/project-cyberdeck-demo-table.webp",
+      "imageAlt": "Powered-on Cyberdeck and its enclosure parts",
+      "collection": "Cyberdeck"
     },
     {
-      category: "Fabrication & motion",
-      title: "Custom three-axis CNC",
-      description: "I assembled a stepper-driven CNC mill and set it up for prototyping. I used Fusion 360 to create toolpaths, then set up and machined parts in aluminum, wood, and plastics.",
-      tags: ["CNC milling", "CAM & G-code", "Calibration"],
-      icon: "mill", image: "", imageAlt: ""
+      "category": "Field repair",
+      "title": "Industrial CNC repair & calibration",
+      "description": "I repaired and calibrated a three-axis industrial CNC machine for a metal siding company. The gallery shows the machine, its operator controls, and the wiring inside the drive cabinet.",
+      "tags": [
+        "CNC repair",
+        "Calibration",
+        "Troubleshooting"
+      ],
+      "icon": "mill",
+      "image": "assets/project-industrial-cnc-spindle.webp",
+      "imageAlt": "Spindle and machine bed of the industrial CNC",
+      "collection": "Industrial CNC"
     },
     {
-      category: "Instrumentation",
-      title: "Horn antenna radio telescope",
-      description: "I helped build and calibrate an amateur radio telescope at Penn State Abington. I mentored student builders and worked through assembly and signal troubleshooting with the team.",
-      tags: ["RF hardware", "Calibration", "Testing"],
-      icon: "radio", image: "", imageAlt: ""
+      "category": "Robotics",
+      "title": "Robot Dog prototype",
+      "description": "A compact quadruped prototype with a yellow enclosure, exposed electronics, and a front display. These photos show the enclosure panels on the bench and the assembled prototype.",
+      "tags": [
+        "Robotics",
+        "Prototyping"
+      ],
+      "icon": "inspection",
+      "image": "assets/project-robot-dog-bench.webp",
+      "imageAlt": "Yellow robot dog prototype next to enclosure panels",
+      "collection": "Robot Dog"
+    },
+    {
+      "category": "Fabrication & motion",
+      "title": "Custom three-axis CNC",
+      "description": "I assembled a stepper-driven CNC mill and set it up for university prototyping. I used Fusion 360 to create toolpaths and machined parts in aluminum, wood, and plastics.",
+      "tags": [
+        "CNC milling",
+        "CAM & G-code",
+        "Calibration"
+      ],
+      "icon": "mill",
+      "image": "assets/project-university-cnc-build.webp",
+      "imageAlt": "Custom CNC machine and its control laptop",
+      "collection": "University CNC"
+    },
+    {
+      "category": "Instrumentation",
+      "title": "Horn antenna radio telescope",
+      "description": "I helped build and calibrate an amateur radio telescope at Penn State Abington. I mentored student builders and worked through assembly and signal troubleshooting with the team.",
+      "tags": [
+        "RF hardware",
+        "Calibration",
+        "Testing"
+      ],
+      "icon": "radio",
+      "image": "",
+      "imageAlt": "",
+      "collection": ""
     }
   ];
   const diagrams = {
@@ -66,7 +119,7 @@
   for (const project of projects) {
     const card = element("article", "project-card");
     const visual = diagram(project.icon);
-    if (/^project-media\/[\w .#()\/-]+\.(?:jpe?g|png|webp|avif)$/i.test(project.image)) {
+    if (/^(?:project-media|assets)\/[\w .#()\/-]+\.(?:jpe?g|png|webp|avif)$/i.test(project.image)) {
       const img = element("img", "project-photo");
       img.alt = project.imageAlt || project.title;
       img.loading = "lazy";
@@ -81,6 +134,12 @@
     tags.setAttribute("aria-label", "Tools and skills");
     for (const label of project.tags) tags.append(element("li", "", label));
     body.append(tags);
+    if (project.collection) {
+      const link = element("a", "project-gallery-link", "View project photos");
+      link.href = "#work";
+      link.dataset.collection = project.collection;
+      body.append(link);
+    }
     card.append(body);
     grid.append(card);
   }

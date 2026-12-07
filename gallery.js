@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const settings = window.PORTFOLIO || {};
 if (settings.name) {
   document.querySelectorAll("[data-name]").forEach(el => { el.textContent = settings.name; });
-  document.title = settings.name + " | Engineering & Photography";
+  document.title = settings.name + " | Engineering Portfolio";
 }
 if (settings.intro) $("intro-copy").textContent = settings.intro;
 if (settings.about) $("about-copy").textContent = settings.about;
@@ -12,15 +12,6 @@ if (settings.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.email)) {
   $("contact").href = "mailto:" + encodeURI(settings.email);
   $("contact").hidden = false;
 }
-
-const demo = [
-  ["light", "Light across the valley", "Landscapes", "Sunlight falling across a mountain valley"],
-  ["city", "Above the city", "Street", "Dense city blocks viewed from above"],
-  ["coast", "Open water", "Landscapes", "Rolling waves on open water"],
-  ["forest", "Under the canopy", "Details", "Sunlight between tall forest trees"],
-  ["lake", "Still water", "Landscapes", "A house beside a lake with mountains behind it"],
-  ["mountains", "An outline in the clouds", "Landscapes", "Rocky mountain peaks rising into clouds"]
-].map(([key, title, collection, alt]) => ({src:"assets/"+key+".webp", title, collection, alt}));
 
 const readable = (s) => s.replace(/^\d{1,3}[-_. ]+/, "").replace(/[-_]+/g, " ").trim();
 const label = (s) => {
@@ -92,6 +83,7 @@ function renderGrid() {
   $("gallery-status").textContent = visible.length + (visible.length === 1 ? " photograph" : " photographs");
 }
 function render() {
+  if (!photos.length) return;
   coverPhoto = photos.find(p => p.cover) || photos[0];
   $("cover-photo").src = imageUrl(coverPhoto.src);
   $("cover-photo").alt = coverPhoto.alt;
@@ -101,7 +93,8 @@ function render() {
     const btn = document.createElement("button");
     btn.className = "filter";
     btn.type = "button";
-    btn.textContent = collection || "All photographs";
+    btn.textContent = collection || "All projects";
+    btn.dataset.collection = collection;
     btn.setAttribute("aria-pressed", String(!collection));
     btn.addEventListener("click", () => {
       selected = collection;
@@ -112,6 +105,13 @@ function render() {
   }
   renderGrid();
 }
+document.addEventListener("click", event => {
+  const link = event.target.closest(".project-gallery-link");
+  if (!link) return;
+  const button = [...$("filters").children].find(b => b.dataset.collection === link.dataset.collection);
+  if (button) button.click();
+});
+
 async function start() {
   let entries = [];
   if (location.protocol !== "file:") {
@@ -122,16 +122,14 @@ async function start() {
       if (Array.isArray(payload)) entries = payload;
     } catch (error) { console.warn(error.message); }
   }
-  photos = entries.filter(p => p && /^photos\//.test(p.src || "")).map(p => {
+  photos = [...(window.PROJECT_PHOTOS || []), ...entries].filter(p => p && /^(?:photos\/|assets\/project-)/.test(p.src || "")).map(p => {
     const parts = p.src.split("/");
     const stem = parts.at(-1).replace(/\.[^.]+$/, "");
     const title = p.title || label(stem);
     return {src:p.src, title, alt:p.alt || title,
-      collection:parts.length > 2 ? label(parts[1]) : "Unsorted",
-      cover:/^(?:\d{1,3}[-_. ]+)?cover(?:[-_. ]|$)/i.test(stem)};
+      collection:p.collection || (parts.length > 2 ? label(parts[1]) : "Unsorted"),
+      cover:p.cover || /^(?:\d{1,3}[-_. ]+)?cover(?:[-_. ]|$)/i.test(stem)};
   });
-  $("demo-label").hidden = photos.length > 0;
-  if (!photos.length) photos = demo;
   render();
 }
 start();
