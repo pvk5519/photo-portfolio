@@ -103,5 +103,12 @@ window.PROJECT_PHOTOS = [
     "title": "University CNC build",
     "alt": "Custom university CNC machine with its control laptop",
     "cover": false
+  },
+  {
+    "src": "assets/project-radio-telescope-horn.webp",
+    "collection": "Radio Astronomy",
+    "title": "Horn antenna on its mount",
+    "alt": "Foil-lined horn antenna radio telescope mounted on a tripod",
+    "cover": false
   }
 ];

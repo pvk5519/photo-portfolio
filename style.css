@@ -41,3 +41,5 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 @media(max-width:620px){.project-grid{grid-template-columns:minmax(0,1fr)}.intro{display:block;padding-block:2.45rem;min-height:0}.intro h1{font-size:clamp(2.95rem,11vw,4.6rem)}.intro-aside{margin-top:1rem}.projects{padding-block:2.4rem 3.6rem}.site-header{gap:.5rem}.site-header nav{gap:clamp(.45rem,2vw,.85rem)}.site-header nav a{font-size:.875rem}.wordmark{white-space:nowrap}.brand-label{display:none}}
 
 .project-gallery-link{margin-top:.95rem;align-self:start;font-weight:650;color:var(--accent);text-underline-offset:.22rem}.project-photo{height:auto;aspect-ratio:16/9;object-fit:cover}.cover img{object-position:center 55%}
+
+.project-photo-portrait{object-fit:contain;background:#e7eee8}

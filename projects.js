@@ -4,7 +4,7 @@
     {
       "category": "Machine vision",
       "title": "Yards Brewing can inspection",
-      "description": "Our Penn State Abington team built a machine-vision prototype to inspect unlidded cans on a Yards Brewing conveyor. I worked on the camera mount, motion controls, and image capture timing, and helped integrate the on-device classifier.",
+      "description": "Our Penn State Abington team started with a benchtop prototype to inspect unlidded cans. We mounted the system on a conveyor supplied by Yards Brewing and are in the final stages of testing. I worked on the camera mount, motion controls, capture timing, and integration of the on-device classifier.",
       "tags": [
         "Raspberry Pi 5",
         "Hailo-8",
@@ -18,11 +18,12 @@
     {
       "category": "Embedded hardware",
       "title": "Portable Linux cyberdeck",
-      "description": "I built a battery-powered Linux computer around a Raspberry Pi 5 with a touchscreen and radio for off-grid messaging. I designed the enclosure in Fusion 360, fabricated parts with CNC machining and 3D printing, and demonstrated it at Penn State’s Impact Forum.",
+      "description": "I built a portable Ubuntu workstation during my Penn State internship. It pairs a Raspberry Pi 5 (16 GB) and 256 GB NVMe SSD with a 7-inch touchscreen, integrated keyboard and touchpad, and a 20,000 mAh battery. I iterated on the enclosure in Fusion 360, moving from 3D-printed fit tests to CNC-machined aluminum parts, and demoed it at Penn State’s Impact Forum.",
       "tags": [
-        "Linux",
+        "Raspberry Pi 5",
         "Fusion 360",
-        "Rapid prototyping"
+        "Meshtastic / LoRa",
+        "CNC & 3D printing"
       ],
       "icon": "computer",
       "image": "assets/project-cyberdeck-demo-table.webp",
@@ -45,11 +46,12 @@
     },
     {
       "category": "Robotics",
-      "title": "Robot Dog prototype",
-      "description": "A compact quadruped prototype with a yellow enclosure, exposed electronics, and a front display. These photos show the enclosure panels on the bench and the assembled prototype.",
+      "title": "Mini Pupper vision & tracking",
+      "description": "I modified a MangDang Mini Pupper quadruped to add a camera-based vision system and visual tracking. The robot platform is MangDang’s; the vision and tracking integration was my contribution.",
       "tags": [
-        "Robotics",
-        "Prototyping"
+        "Mini Pupper",
+        "Computer vision",
+        "Visual tracking"
       ],
       "icon": "inspection",
       "image": "assets/project-robot-dog-bench.webp",
@@ -80,9 +82,9 @@
         "Testing"
       ],
       "icon": "radio",
-      "image": "",
-      "imageAlt": "",
-      "collection": ""
+      "image": "assets/project-radio-telescope-horn.webp",
+      "imageAlt": "Foil-lined horn antenna radio telescope mounted on a tripod",
+      "collection": "Radio Astronomy"
     }
   ];
   const diagrams = {
@@ -120,7 +122,7 @@
     const card = element("article", "project-card");
     const visual = diagram(project.icon);
     if (/^(?:project-media|assets)\/[\w .#()\/-]+\.(?:jpe?g|png|webp|avif)$/i.test(project.image)) {
-      const img = element("img", "project-photo");
+      const img = element("img", project.collection === "Radio Astronomy" ? "project-photo project-photo-portrait" : "project-photo");
       img.alt = project.imageAlt || project.title;
       img.loading = "lazy";
       img.addEventListener("error", () => img.replaceWith(visual), {once:true});
