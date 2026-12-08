@@ -1,10 +1,9 @@
-# In Plain Sight — Engineering portfolio
+# In Plain Sight · Engineering portfolio
 
-GitHub Pages serves this site from the root of `main`.
+GitHub Pages serves the site from the root of `main`. The homepage links to one gallery per project. Pictures remain visible without JavaScript; the image viewer is an optional enhancement.
 
-- Edit project descriptions, cover images and gallery links in `_data/engineering_projects.json`.
-- WebP project photos are in `assets/`, with a `project-` prefix. Add captions, alt text and categories in `_data/engineering_photos.json`.
-- Additional photos dropped into `photos/<collection>/` are discovered automatically by GitHub Pages. Optional captions for those files go in `_data/captions.yml`.
-- Keep original photos outside this public repository. Resize public display copies when useful and strip GPS metadata before upload.
-
-- Project clips are listed under `_data/engineering_videos.json`. Preview images are WebP; the MP4s are not preloaded.
+- Edit project titles, descriptions, and cover art in `_data/engineering_projects.json`.
+- Put WebP photo copies in `assets/` and update `_data/engineering_photos.json` with a caption, alt text, and the exact project collection name.
+- Add click-to-play MP4 videos and WebP preview images to `assets/`. List them by project in `_data/engineering_videos.json`.
+- Project routes live in `galleries/`; `_layouts/project_gallery.html` renders the photos and videos together. Update a card’s photo or video count when adding media.
+- Keep the original media off the public repository. Remove GPS metadata from web copies.

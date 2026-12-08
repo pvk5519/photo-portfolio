@@ -1,0 +1,73 @@
+{% assign project = site.data.engineering_projects | where: 'slug', page.project_slug | first %}
+{% assign photos = site.data.engineering_photos | where: 'collection', project.collection %}
+{% assign video_group = site.data.engineering_videos | where: 'collection', project.collection | first %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ project.description | escape }}">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>{{ project.title | escape }} | Pavlo K.</title>
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <script defer src="../../settings.js?v=6"></script>
+  <script defer src="../../project-viewer.js?v=6"></script>
+</head>
+<body>
+  <a class="skip" href="#photos">Skip to photos</a>
+  <header class="site-header frame">
+    <a href="../../" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">In Plain Sight</span></a>
+    <nav aria-label="Primary"><a href="../../#projects">Project galleries</a><a href="../../#about">About</a></nav>
+  </header>
+  <main>
+    <section class="detail-intro frame" aria-labelledby="project-title">
+      <a class="back-link" href="../../#projects">‹ All project galleries</a>
+      <p class="eyebrow tech-label" style="margin-top:1.5rem">{{ project.category | escape }}</p>
+      <h1 id="project-title">{{ project.title | escape }}</h1>
+      <p class="project-description">{{ project.description | escape }}</p>
+      <ul class="project-tags" aria-label="Tools and skills">{% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+      <nav class="detail-nav" aria-label="On this page"><a href="#photos">Photos ({{ photos.size }})</a>{% if video_group %}<a href="#videos">Videos ({{ video_group.clips.size }})</a>{% endif %}</nav>
+    </section>
+    <section class="frame detail-photos" id="photos" aria-labelledby="photos-title">
+      <h2 id="photos-title">Photos</h2>
+      <div class="grid">
+        {% for photo in photos %}
+        <figure class="photo">
+          <a class="static-photo" href="../../{{ photo.src | escape }}" data-gallery-photo data-caption="{{ photo.title | escape }}" aria-label="View {{ photo.title | escape }}">
+            <img src="../../{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">
+          </a>
+          <figcaption><span>{{ photo.title | escape }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% if video_group %}
+    <section class="frame detail-videos" id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Videos</h2>
+      <div class="video-grid">
+        {% for clip in video_group.clips %}
+        <figure class="video-clip">
+          <div class="clip-player">
+            <video controls playsinline preload="none" poster="../../{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
+              <source src="../../{{ clip.src | escape }}" type="video/mp4">
+              <a href="../../{{ clip.src | escape }}">Open the MP4</a>.
+            </video>
+          </div>
+          <figcaption><div class="clip-heading"><h4 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h4><span>{{ clip.seconds }} sec</span></div><p>{{ clip.description | escape }}</p></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+  <footer class="frame footer"><a href="../../#projects">All project galleries</a><a href="#">Back to top</a></footer>
+  <dialog id="viewer" aria-label="Photograph viewer">
+    <div class="viewer-inner">
+      <button id="close-viewer" class="close-viewer" type="button" aria-label="Close photograph">✕</button>
+      <button id="prev" class="viewer-control prev" type="button" aria-label="Previous photograph">‹</button>
+      <figure><img id="viewer-image" alt=""><figcaption id="viewer-caption" aria-live="polite"></figcaption></figure>
+      <button id="next" class="viewer-control next" type="button" aria-label="Next photograph">›</button>
+    </div>
+  </dialog>
+</body>
+</html>

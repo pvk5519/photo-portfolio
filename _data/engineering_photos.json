@@ -42,13 +42,6 @@
     "cover": false
   },
   {
-    "src": "assets/project-cyberdeck-forum-wide.webp",
-    "collection": "Cyberdeck",
-    "title": "Impact Forum exhibit",
-    "alt": "Wide view of Pavlo and the Cyberdeck exhibit at the Impact Forum",
-    "cover": false
-  },
-  {
     "src": "assets/project-industrial-cnc-spindle.webp",
     "collection": "Industrial CNC",
     "title": "Spindle and machine bed",
@@ -116,6 +109,41 @@
     "collection": "Radio Astronomy",
     "title": "Horn antenna on its mount",
     "alt": "Foil-lined horn antenna radio telescope mounted on a tripod",
+    "cover": false
+  },
+  {
+    "src": "assets/project-cyberdeck-portrait.webp",
+    "collection": "Cyberdeck",
+    "title": "Cyberdeck powered on",
+    "alt": "Pavlo holding the powered-on Cyberdeck",
+    "cover": false
+  },
+  {
+    "src": "assets/project-cyberdeck-enclosure-render.webp",
+    "collection": "Cyberdeck",
+    "title": "Cyberdeck design render",
+    "alt": "Rendered view of the Cyberdeck enclosure and integrated controls",
+    "cover": false
+  },
+  {
+    "src": "assets/project-yards-team-bench.webp",
+    "collection": "Yards Brewing",
+    "title": "Team working session",
+    "alt": "Team members working with laptops and equipment at a lab table",
+    "cover": false
+  },
+  {
+    "src": "assets/project-yards-conveyor-stations.webp",
+    "collection": "Yards Brewing",
+    "title": "Conveyor stations",
+    "alt": "Powered hardware and indicator lights on the conveyor installation",
+    "cover": false
+  },
+  {
+    "src": "assets/project-yards-team-conveyor.webp",
+    "collection": "Yards Brewing",
+    "title": "Team at the conveyor",
+    "alt": "Team members gathered beside the conveyor and lab equipment",
     "cover": false
   }
 ]

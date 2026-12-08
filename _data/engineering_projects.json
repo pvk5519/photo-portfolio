@@ -11,7 +11,10 @@
     "icon": "inspection",
     "image": "assets/project-yards-bench-rig.webp",
     "imageAlt": "Camera inspection bench rig with its touchscreen",
-    "collection": "Yards Brewing"
+    "collection": "Yards Brewing",
+    "slug": "yards-brewing",
+    "photo_count": 5,
+    "video_count": 1
   },
   {
     "category": "Embedded hardware",
@@ -26,7 +29,10 @@
     "icon": "computer",
     "image": "assets/project-cyberdeck-demo-table.webp",
     "imageAlt": "Powered-on Cyberdeck and its enclosure parts",
-    "collection": "Cyberdeck"
+    "collection": "Cyberdeck",
+    "slug": "cyberdeck",
+    "photo_count": 6,
+    "video_count": 3
   },
   {
     "category": "Field repair",
@@ -40,7 +46,10 @@
     "icon": "mill",
     "image": "assets/project-industrial-cnc-spindle.webp",
     "imageAlt": "Spindle and machine bed of the industrial CNC",
-    "collection": "Industrial CNC"
+    "collection": "Industrial CNC",
+    "slug": "industrial-cnc",
+    "photo_count": 5,
+    "video_count": 0
   },
   {
     "category": "Robotics",
@@ -54,7 +63,10 @@
     "icon": "inspection",
     "image": "assets/project-robot-dog-bench.webp",
     "imageAlt": "Yellow robot dog prototype next to enclosure panels",
-    "collection": "Robot Dog"
+    "collection": "Robot Dog",
+    "slug": "mini-pupper",
+    "photo_count": 2,
+    "video_count": 1
   },
   {
     "category": "Fabrication & motion",
@@ -68,7 +80,10 @@
     "icon": "mill",
     "image": "assets/project-university-cnc-build.webp",
     "imageAlt": "Custom CNC machine and its control laptop",
-    "collection": "University CNC"
+    "collection": "University CNC",
+    "slug": "university-cnc",
+    "photo_count": 1,
+    "video_count": 0
   },
   {
     "category": "Instrumentation",
@@ -82,6 +97,9 @@
     "icon": "radio",
     "image": "assets/project-radio-telescope-team.webp",
     "imageAlt": "Research team seated beside the horn antenna and their poster",
-    "collection": "Radio Astronomy"
+    "collection": "Radio Astronomy",
+    "slug": "radio-telescope",
+    "photo_count": 2,
+    "video_count": 0
   }
 ]
