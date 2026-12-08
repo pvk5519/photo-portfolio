@@ -41,7 +41,7 @@ function move(amount) {
   current = (current + amount + viewerSet.length) % viewerSet.length;
   updateViewer();
 }
-$("cover").addEventListener("click", () => { if (coverPhoto) see(photos.indexOf(coverPhoto), photos); });
+$("cover").addEventListener("click", event => { if (coverPhoto) { event.preventDefault(); see(photos.indexOf(coverPhoto), photos); } });
 $("close-viewer").addEventListener("click", () => viewer.close());
 $("prev").addEventListener("click", () => move(-1));
 $("next").addEventListener("click", () => move(1));
@@ -85,6 +85,7 @@ function renderGrid() {
 function render() {
   if (!photos.length) return;
   coverPhoto = photos.find(p => p.cover) || photos[0];
+  $("cover").href = imageUrl(coverPhoto.src);
   $("cover-photo").src = imageUrl(coverPhoto.src);
   $("cover-photo").alt = coverPhoto.alt;
   $("cover-caption").textContent = coverPhoto.title;
@@ -95,7 +96,7 @@ function render() {
     btn.type = "button";
     btn.textContent = collection || "All projects";
     btn.dataset.collection = collection;
-    btn.setAttribute("aria-pressed", String(!collection));
+    btn.setAttribute("aria-pressed", String(collection === selected));
     btn.addEventListener("click", () => {
       selected = collection;
       for (const b of $("filters").children) b.setAttribute("aria-pressed", String(b === btn));
@@ -113,15 +114,19 @@ document.addEventListener("click", event => {
 });
 
 async function start() {
-  let entries = [];
+  loadPhotos([]);
   if (location.protocol !== "file:") {
+    let entries = [];
     try {
       const res = await fetch("./gallery.json", {cache:"no-cache"});
       if (!res.ok) throw new Error("Gallery data unavailable");
       const payload = await res.json();
       if (Array.isArray(payload)) entries = payload;
     } catch (error) { console.warn(error.message); }
+    if (entries.length && !viewer.open) loadPhotos(entries);
   }
+}
+function loadPhotos(entries) {
   photos = [...(window.PROJECT_PHOTOS || []), ...entries].filter(p => p && /^(?:photos\/|assets\/project-)/.test(p.src || "")).map(p => {
     const parts = p.src.split("/");
     const stem = parts.at(-1).replace(/\.[^.]+$/, "");
@@ -130,6 +135,7 @@ async function start() {
       collection:p.collection || (parts.length > 2 ? label(parts[1]) : "Unsorted"),
       cover:p.cover || /^(?:\d{1,3}[-_. ]+)?cover(?:[-_. ]|$)/i.test(stem)};
   });
+  if (photos.length) $("filters").replaceChildren();
   render();
 }
 start();

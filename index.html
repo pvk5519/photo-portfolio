@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,11 +9,10 @@
   <meta name="description" content="Engineering project portfolio by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="settings.js"></script>
-  <script defer src="project-photos.js?v=3"></script>
-  <script defer src="gallery.js?v=2"></script>
-  <script defer src="projects.js?v=3"></script>
+  <script defer src="project-photos.js?v=4"></script>
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -30,14 +32,28 @@
       <header class="section-head">
         <div><p class="eyebrow tech-label">Engineering</p><h2 id="projects-title">Selected projects</h2></div>
       </header>
-      <div class="project-grid" id="project-grid"></div>
-      <noscript><p>Enable JavaScript to view the project cards.</p></noscript>
+      <div class="project-grid" id="project-grid">
+        {% for project in site.data.engineering_projects %}
+        <article class="project-card">
+          {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
+          <div class="project-body">
+            <p class="tech-label project-category">{{ project.category | escape }}</p>
+            <h3>{{ project.title | escape }}</h3>
+            <p class="project-description">{{ project.description | escape }}</p>
+            <ul class="project-tags" aria-label="Tools and skills">
+              {% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+            </ul>
+            {% if project.collection != '' %}<a class="project-gallery-link" href="#work" data-collection="{{ project.collection | escape }}">View project photos</a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </section>
     <section class="cover-wrap frame" aria-label="Featured project photograph">
-      <button class="cover" id="cover" type="button" aria-label="Open featured photograph">
+      <a class="cover" id="cover" href="assets/project-yards-bench-rig.webp" aria-label="Open featured photograph">
         <img id="cover-photo" src="assets/project-yards-bench-rig.webp" alt="Camera inspection rig with a conveyor and touchscreen" width="1800" height="1013" fetchpriority="high">
         <span class="cover-caption" id="cover-caption">Camera inspection bench rig</span>
-      </button>
+      </a>
     </section>
     <section class="frame gallery" id="work" aria-labelledby="work-title">
       <header class="section-head">
@@ -45,8 +61,16 @@
       </header>
       <div class="filters" id="filters" role="group" aria-label="Filter photographs"></div>
       <p class="visually-hidden" id="gallery-status" role="status"></p>
-      <div class="grid" id="grid"></div>
-      <noscript><p>Turn on JavaScript to browse the photo gallery.</p></noscript>
+      <div class="grid" id="grid">
+        {% for photo in site.data.engineering_photos %}
+        <figure class="photo">
+          <a class="static-photo" href="{{ photo.src | escape }}" aria-label="View {{ photo.title | escape }}">
+            <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" {% if forloop.index > 3 %}loading="lazy" {% endif %}decoding="async">
+          </a>
+          <figcaption><span>{{ photo.title | escape }}</span><span class="category">{{ photo.collection | escape }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
     </section>
     <section class="about frame" id="about" aria-labelledby="about-title">
       <p class="eyebrow tech-label">About</p>

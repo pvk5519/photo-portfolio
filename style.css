@@ -43,3 +43,5 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 .project-gallery-link{margin-top:.95rem;align-self:start;font-weight:650;color:var(--accent);text-underline-offset:.22rem}.project-photo{height:auto;aspect-ratio:16/9;object-fit:cover}.cover img{object-position:center 55%}
 
 .project-photo-portrait{object-fit:contain;background:#e7eee8}
+
+.static-photo{display:block;overflow:hidden;background:#e5e7df;cursor:zoom-in}.static-photo:hover img{transform:scale(1.04)}.static-photo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
