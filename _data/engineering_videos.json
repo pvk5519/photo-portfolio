@@ -1,0 +1,73 @@
+[
+  {
+    "collection": "Yards Brewing",
+    "title": "Yards Brewing can inspection",
+    "id": "video-yards",
+    "clips": [
+      {
+        "src": "assets/video-yards-bench-prototype.mp4",
+        "poster": "assets/video-yards-bench-prototype.webp",
+        "title": "Yards bench prototype",
+        "description": "An early walkthrough of the bench setup and touchscreen controls, before the system moved onto the conveyor supplied by Yards.",
+        "seconds": 37,
+        "width": 1280,
+        "height": 720,
+        "slug": "yards-bench-prototype"
+      }
+    ]
+  },
+  {
+    "collection": "Cyberdeck",
+    "title": "Portable Linux Cyberdeck",
+    "id": "video-cyberdeck",
+    "clips": [
+      {
+        "src": "assets/video-cyberdeck-cnc-fabrication.mp4",
+        "poster": "assets/video-cyberdeck-cnc-fabrication.webp",
+        "title": "CNC fabrication",
+        "description": "A close-up of the cutting process for the Cyberdeck enclosure.",
+        "seconds": 8,
+        "width": 1280,
+        "height": 720,
+        "slug": "cyberdeck-cnc-fabrication"
+      },
+      {
+        "src": "assets/video-cyberdeck-cad-enclosure.mp4",
+        "poster": "assets/video-cyberdeck-cad-enclosure.webp",
+        "title": "Enclosure design in CAD",
+        "description": "A screen recording of the Cyberdeck enclosure model.",
+        "seconds": 8,
+        "width": 1280,
+        "height": 676,
+        "slug": "cyberdeck-cad-enclosure"
+      },
+      {
+        "src": "assets/video-cyberdeck-powered-on.mp4",
+        "poster": "assets/video-cyberdeck-powered-on.webp",
+        "title": "Powered-on Cyberdeck",
+        "description": "The assembled portable computer running with its built-in display and keyboard.",
+        "seconds": 14,
+        "width": 540,
+        "height": 960,
+        "slug": "cyberdeck-powered-on"
+      }
+    ]
+  },
+  {
+    "collection": "Robot Dog",
+    "title": "Mini Pupper",
+    "id": "video-mini-pupper",
+    "clips": [
+      {
+        "src": "assets/video-mini-pupper-panel-fabrication.mp4",
+        "poster": "assets/video-mini-pupper-panel-fabrication.webp",
+        "title": "Mini Pupper panel fabrication",
+        "description": "A fabrication clip showing material being cut for the Mini Pupper enclosure.",
+        "seconds": 12,
+        "width": 1280,
+        "height": 720,
+        "slug": "mini-pupper-panel-fabrication"
+      }
+    ]
+  }
+]

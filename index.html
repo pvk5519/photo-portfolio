@@ -9,7 +9,7 @@ layout: null
   <meta name="description" content="Engineering project portfolio by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="settings.js"></script>
   <script defer src="project-photos.js?v=4"></script>
   <script defer src="gallery.js?v=4"></script>
@@ -25,7 +25,7 @@ layout: null
       <div><p class="eyebrow tech-label"><span aria-hidden="true">+</span> In Plain Sight</p><h1 id="headline">Engineering<br><em>in practice.</em></h1></div>
       <div class="intro-aside">
         <p class="intro-copy" id="intro-copy">I build inspection systems, custom hardware, and tools that bring software and machinery together.</p>
-        <div class="hero-links"><a href="#projects">View projects</a><a href="#work">Browse project photos</a></div>
+        <div class="hero-links"><a href="#projects">View projects</a><a href="#work">Browse project photos</a><a href="#videos">Watch videos</a></div>
       </div>
     </section>
     <section class="frame projects" id="projects" aria-labelledby="projects-title">
@@ -43,7 +43,10 @@ layout: null
             <ul class="project-tags" aria-label="Tools and skills">
               {% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}
             </ul>
-            {% if project.collection != '' %}<a class="project-gallery-link" href="#work" data-collection="{{ project.collection | escape }}">View project photos</a>{% endif %}
+            <div class="project-media-links">
+              {% if project.collection != '' %}<a class="project-gallery-link" href="#work" data-collection="{{ project.collection | escape }}">View project photos</a>{% endif %}
+              {% for group in site.data.engineering_videos %}{% if group.collection == project.collection %}<a class="project-video-link" href="#{{ group.id | escape }}">Watch {% if group.clips.size == 1 %}clip{% else %}clips{% endif %}</a>{% endif %}{% endfor %}
+            </div>
           </div>
         </article>
         {% endfor %}
@@ -71,6 +74,32 @@ layout: null
         </figure>
         {% endfor %}
       </div>
+    </section>
+    <section class="frame project-videos" id="videos" aria-labelledby="videos-title">
+      <header class="section-head">
+        <div><p class="eyebrow tech-label">In motion</p><h2 id="videos-title">Project videos</h2></div>
+      </header>
+      {% for group in site.data.engineering_videos %}
+      <section class="video-group" id="{{ group.id | escape }}" aria-labelledby="{{ group.id | escape }}-title">
+        <h3 id="{{ group.id | escape }}-title">{{ group.title | escape }}</h3>
+        <div class="video-grid">
+          {% for clip in group.clips %}
+          <figure class="video-clip">
+            <div class="clip-player">
+              <video controls playsinline preload="none" poster="{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
+                <source src="{{ clip.src | escape }}" type="video/mp4">
+                Your browser cannot play this video. <a href="{{ clip.src | escape }}">Open the MP4</a>.
+              </video>
+            </div>
+            <figcaption>
+              <div class="clip-heading"><h4 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h4><span>{{ clip.seconds }} sec</span></div>
+              <p>{{ clip.description | escape }}</p>
+            </figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
     </section>
     <section class="about frame" id="about" aria-labelledby="about-title">
       <p class="eyebrow tech-label">About</p>
